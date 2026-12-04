@@ -1,0 +1,22 @@
+---
+- name: Test Rocky Linux connectivity
+  hosts: rocky_servers
+  gather_facts: yes
+
+  tasks:
+    - name: Display hostname
+      ansible.builtin.debug:
+        msg: "Connected to {{ inventory_hostname }}"
+
+    - name: Display operating system
+      ansible.builtin.debug:
+        msg: "{{ ansible_distribution }} {{ ansible_distribution_version }}"
+
+    - name: Check uptime
+      ansible.builtin.command: uptime
+      register: server_uptime
+      changed_when: false
+
+    - name: Display uptime
+      ansible.builtin.debug:
+        var: server_uptime.stdout
